@@ -1593,7 +1593,7 @@
       </span>
       <span class="brand-text">
         <span class="t1">Partes de Seguridad</span>
-        <span class="t2">Telefonía <b>·</b> <span id="brand-version">v0.9.25</span></span>
+        <span class="t2">Telefonía <b>·</b> <span id="brand-version">v0.9.26</span></span>
       </span>
     </button>
 
@@ -3137,11 +3137,11 @@
         <path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/>
       </svg>
       <span style="flex:1;" id="update-banner-title">Nueva versión disponible</span>
-      <button type="button" id="update-banner-apply" onclick="location.reload()"
+      <button type="button" id="update-banner-apply" onclick="App.cerrarAviso(true)"
         style="background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);color:#fff;padding:6px 12px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;">
         Actualizar
       </button>
-      <button type="button" id="update-banner-close" onclick="document.getElementById('update-banner').style.display='none'"
+      <button type="button" id="update-banner-close" onclick="App.cerrarAviso(false)"
         style="background:none;border:none;color:#fff;font-size:20px;line-height:1;cursor:pointer;padding:0 4px;">×</button>
     </div>
     <!-- Qué trae la versión nueva. Se rellena desde novedades.json. -->
@@ -3814,7 +3814,7 @@
    ============================================================= */
 
 const App = {
-  version: '0.9.25',
+  version: '0.9.26',
   step: 7,
 
   // ── TEMA ──────────────────────────────────────────────────────
@@ -3830,57 +3830,112 @@ const App = {
     if(meta) meta.setAttribute('content', isLight ? light : dark);
   },
 
-  /* Muestra el aviso de versión nueva y, si puede, QUÉ trae.
-   *
-   * Las novedades viven en novedades.json, en el servidor. La página que
-   * está corriendo es la versión VIEJA, así que no sabe lo que hay en la
-   * nueva: hay que ir a buscarlo. Se piden sin cache (el service worker
-   * sirve ese archivo en modo red-primero) para no leer el de ayer.
-   *
-   * Si no hay cobertura o el archivo falla, el aviso sale igual con el
-   * texto de siempre: enterarse de los cambios es un extra, no puede
-   * impedir que el usuario sepa que hay versión nueva.
-   */
+  /* ──────────────────────────────────────────────────────────────
+     AVISO DE NOVEDADES
+     Hay DOS situaciones distintas y antes solo se cubría una:
+
+     A) "Ya la tienes". Es el caso normal. El HTML se sirve RED PRIMERO,
+        así que al abrir la app con cobertura te llega directamente el
+        index.html nuevo. Cuando el service worker termina de actualizarse
+        y lanza el aviso, la página que corre YA ES la nueva: no hay
+        ninguna versión "más nueva" que contar y solo salía el texto
+        genérico. Para esto se guarda la última versión vista y se cuentan
+        los cambios desde ella.
+
+     B) "Pendiente de recargar". Abriste sin cobertura (te sirvió el HTML
+        de la caché) y luego el service worker se trajo uno más nuevo.
+        Ahí la página SÍ es vieja y hay que recargar.
+     ────────────────────────────────────────────────────────────── */
+
+  VERSION_VISTA_KEY: 'cg1.ultimaVersionVista',
+
+  // '0.9.10' es MAYOR que '0.9.9': hay que comparar por tramos, no como texto
+  compararVersiones(a, b){
+    const trocear = s => String(s).replace(/^v/i, '').split('.').map(Number);
+    const A = trocear(a), B = trocear(b);
+    for(let i = 0; i < Math.max(A.length, B.length); i++){
+      const x = A[i] || 0, y = B[i] || 0;
+      if(x !== y) return x - y;
+    }
+    return 0;
+  },
+
+  /* Caso A — al arrancar. Si la versión que corre es más nueva que la
+     última que vio el usuario, le contamos qué ha cambiado. */
+  avisarNovedadesDeEstaVersion(){
+    const vista = this.load(this.VERSION_VISTA_KEY, null);
+    // Primera vez en este móvil: no hay nada que contar, solo tomamos nota.
+    if(!vista){ this.save(this.VERSION_VISTA_KEY, this.version); return; }
+    if(this.compararVersiones(this.version, vista) <= 0) return;
+    this._pintarAviso({ desde: vista, hasta: this.version, pendiente: false });
+  },
+
+  /* Caso B — lo llama el service worker cuando instala una versión nueva
+     y la página que corre todavía es la vieja. */
   showUpdateBanner(){
+    this._pintarAviso({ desde: this.version, hasta: null, pendiente: true });
+  },
+
+  /* Pinta el aviso y rellena los cambios desde novedades.json.
+     Si no hay cobertura o el archivo falla, el aviso sale igual con el
+     texto genérico: enterarse de los cambios es un extra y no puede
+     impedir que el usuario sepa que la app ha cambiado. */
+  _pintarAviso({ desde, hasta, pendiente }){
     const banner = document.getElementById('update-banner');
     if(!banner) return;
+    this._avisoPendiente = pendiente;
     banner.style.display = 'flex';
+
+    const btn = document.getElementById('update-banner-apply');
+    const titulo = document.getElementById('update-banner-title');
+    if(btn) btn.textContent = pendiente ? 'Actualizar' : 'Entendido';
+    if(titulo) titulo.textContent = pendiente
+      ? 'Nueva versión disponible'
+      : `Actualizada a la v${this.version}`;
 
     fetch('novedades.json?v=' + Date.now(), { cache: 'no-store' })
       .then(r => r.ok ? r.json() : Promise.reject())
       .then(data => {
-        // Versiones del archivo que son más nuevas que la que tiene este móvil
-        const mayor = (a, b) => {
-          const A = String(a).split('.').map(Number), B = String(b).split('.').map(Number);
-          for(let i = 0; i < Math.max(A.length, B.length); i++){
-            const x = A[i] || 0, y = B[i] || 0;
-            if(x !== y) return x - y;
-          }
-          return 0;
-        };
-        const nuevas = Object.keys(data)
-          .filter(k => /^\d+\.\d+/.test(k) && mayor(k, this.version) > 0)
-          .sort((a, b) => mayor(b, a));
-        if(!nuevas.length) return;
+        // Versiones posteriores a 'desde'. Si hay 'hasta' (caso A) no
+        // contamos versiones por encima de la que realmente corre.
+        const incluir = Object.keys(data).filter(k => {
+          if(!/^v?\d+\.\d+/.test(k)) return false;
+          if(this.compararVersiones(k, desde) <= 0) return false;
+          if(hasta && this.compararVersiones(k, hasta) > 0) return false;
+          return true;
+        }).sort((a, b) => this.compararVersiones(b, a));
+        if(!incluir.length) return;
 
         const cambios = [];
-        nuevas.forEach(v => (data[v].cambios || []).forEach(c => {
+        incluir.forEach(v => (data[v].cambios || []).forEach(c => {
           if(!cambios.includes(c)) cambios.push(c);
         }));
         if(!cambios.length) return;
 
-        const titulo = document.getElementById('update-banner-title');
-        if(titulo) titulo.textContent = `Nueva versión v${nuevas[0]} disponible`;
+        if(titulo && pendiente) titulo.textContent = `Nueva versión v${incluir[0]} disponible`;
 
         const ul = document.getElementById('update-banner-cambios');
         if(!ul) return;
         const MAX = 5;
-        ul.innerHTML = cambios.slice(0, MAX).map(c =>
-          `<li>${String(c).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}</li>`
-        ).join('') + (cambios.length > MAX ? `<li>y ${cambios.length - MAX} mejoras más</li>` : '');
+        const esc = s => String(s).replace(/[&<>"]/g, m =>
+          ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+        ul.innerHTML = cambios.slice(0, MAX).map(c => `<li>${esc(c)}</li>`).join('') +
+          (cambios.length > MAX ? `<li>y ${cambios.length - MAX} mejoras más</li>` : '');
         ul.style.display = 'block';
       })
       .catch(() => { /* sin novedades: el aviso genérico ya está puesto */ });
+  },
+
+  /* Cierra el aviso. En el caso A deja constancia de que ya se vio esta
+     versión, para que no vuelva a salir cada vez que se abre la app. */
+  cerrarAviso(pulsoElBoton){
+    const banner = document.getElementById('update-banner');
+    if(this._avisoPendiente){
+      if(pulsoElBoton){ location.reload(); return; }   // "Actualizar"
+    } else {
+      this.save(this.VERSION_VISTA_KEY, this.version); // ya la ha visto
+    }
+    if(banner) banner.style.display = 'none';
   },
 
   setTheme(theme){
@@ -4250,6 +4305,10 @@ const App = {
     Ccrr.init();
     // Inicializar módulo Settings (Paso 4)
     Settings.init();
+
+    // Si la app se ha actualizado desde la última vez, contar qué cambió.
+    // Va al final: necesita que el resto esté montado.
+    this.avisarNovedadesDeEstaVersion();
   },
 
   refreshHomeStats(){

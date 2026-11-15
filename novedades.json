@@ -1,6 +1,12 @@
 {
   "_comentario": "Novedades que muestra el banner de 'Nueva versión disponible'. Al publicar una versión, añade aquí su entrada con frases cortas y en lenguaje de obra, no de programador. La app enseña las de todas las versiones más nuevas que la que tiene el móvil.",
 
+  "0.9.26": {
+    "fecha": "2026-11-15",
+    "cambios": [
+      "Arreglado: el aviso de versión nueva no llegaba a mostrar los cambios"
+    ]
+  },
   "0.9.25": {
     "fecha": "2026-11-15",
     "cambios": [
