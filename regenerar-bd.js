@@ -40,7 +40,11 @@ function clasificar(p) {
   const cat    = (p.CATEGORY_N || '').toUpperCase().trim();
   const struct = (p.STRUCTURE_ || '').toUpperCase().trim();
   const mat    = (p.MATERIAL_T || '').toUpperCase().trim();
-  const nombre = (p.FIELD_NAME || '').toUpperCase().trim();
+  // OJO: limpiar ANTES de mirar el nombre. El volcado trae "NÂº" (encoding
+  // roto) y la regla de abajo busca "Nº": sin limpiar, ~26.000 postes que
+  // solo traen el nombre (sin tipo, sin estructura, sin material) se
+  // quedaban fuera de la BD. Pasó hasta la v0.9.26.
+  const nombre = limpiar(p.FIELD_NAME).toUpperCase();
 
   // 1. CATEGORY_N cuando trae texto de verdad (lo más fiable)
   if (cat === 'CAMARA DE REGISTRO' || cat === 'CÁMARA DE REGISTRO' || cat === 'CR') return 'C';
@@ -102,7 +106,8 @@ for (const prov of PROVINCIAS) {
     vistos.add(clave);
 
     const fila = [
-      f.properties.GID | 0,
+      // Sin "| 0": hay GID de 13 cifras y el "| 0" los truncaba a 32 bits.
+      Number(f.properties.GID) || 0,
       nombre,
       limpiar(f.properties.MATERIAL_T),
       struct,
