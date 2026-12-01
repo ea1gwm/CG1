@@ -1593,7 +1593,7 @@
       </span>
       <span class="brand-text">
         <span class="t1">Partes de Seguridad</span>
-        <span class="t2">Telefonía <b>·</b> <span id="brand-version">v0.9.27</span></span>
+        <span class="t2">Telefonía <b>·</b> <span id="brand-version">v0.9.28</span></span>
       </span>
     </button>
 
@@ -1636,7 +1636,122 @@
 
     <div class="card-stack">
 
-      <!-- ==== TARJETA 1 — POSTES ==== -->
+      <!-- ==== TARJETA 1 — CCRR (va primero: es el parte que más se usa) ==== -->
+      <button class="big-card" data-go="ccrr" type="button" aria-label="Crear parte de cámara CCRR">
+        <span class="corner" aria-hidden="true"></span>
+        <span class="corner bl" aria-hidden="true"></span>
+
+        <div class="illus-wrap">
+          <!-- ILUSTRACIÓN CCRR (cámara subterránea con tapa abierta + conos + atmósfera) -->
+          <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <defs>
+              <linearGradient id="streetGrad" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#1a2238"/>
+                <stop offset="1" stop-color="#0c1322"/>
+              </linearGradient>
+              <linearGradient id="coverGrad" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#5b6884"/>
+                <stop offset="1" stop-color="#2c3650"/>
+              </linearGradient>
+              <linearGradient id="holeGrad" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#000"/>
+                <stop offset="1" stop-color="#0a0e1a"/>
+              </linearGradient>
+              <linearGradient id="coneGrad" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#fb923c"/>
+                <stop offset="1" stop-color="#c2410c"/>
+              </linearGradient>
+            </defs>
+
+            <!-- calzada -->
+            <rect x="0" y="100" width="320" height="100" fill="url(#streetGrad)"/>
+            <!-- líneas de carril -->
+            <g stroke="#3a4050" stroke-width="2" stroke-dasharray="14 10">
+              <line x1="0" y1="170" x2="320" y2="170"/>
+            </g>
+            <line x1="0" y1="100" x2="320" y2="100" stroke="#2563eb" stroke-width="1.5" opacity=".4"/>
+
+            <!-- gases/atmósfera saliendo del registro -->
+            <g opacity=".55">
+              <path d="M150,80 Q146,68 152,58 Q160,52 156,38" stroke="#94a3b8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <path d="M170,82 Q174,72 168,62 Q160,56 166,44" stroke="#94a3b8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <path d="M160,78 Q156,68 162,58" stroke="#64748b" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+            </g>
+
+            <!-- símbolo de atmósfera peligrosa (triángulo con !) -->
+            <g transform="translate(202,30)">
+              <path d="M0,28 L16,0 L32,28 Z" fill="#0a0e1a" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>
+              <rect x="14.5" y="9" width="3" height="11" fill="#2563eb" rx="1"/>
+              <circle cx="16" cy="23.5" r="1.6" fill="#2563eb"/>
+            </g>
+
+            <!-- TAPA abierta (en el aire, levantada) -->
+            <g transform="translate(108,48) rotate(-18)">
+              <ellipse cx="44" cy="14" rx="48" ry="10" fill="url(#coverGrad)" stroke="#0a0e1a" stroke-width="1"/>
+              <ellipse cx="44" cy="12" rx="44" ry="8" fill="none" stroke="#0a0e1a" stroke-width="1" opacity=".6"/>
+              <!-- texto/logo en la tapa -->
+              <text x="44" y="15" text-anchor="middle" font-family="ui-monospace,'Segoe UI Mono',monospace"
+                    font-size="7" fill="#0a0e1a" font-weight="700" letter-spacing="1">TLF</text>
+              <!-- ganchos -->
+              <rect x="20" y="2" width="4" height="6" fill="#0a0e1a" rx="1"/>
+              <rect x="64" y="2" width="4" height="6" fill="#0a0e1a" rx="1"/>
+            </g>
+
+            <!-- AGUJERO de la cámara (vista en perspectiva) -->
+            <ellipse cx="160" cy="118" rx="58" ry="14" fill="#0a0e1a"/>
+            <ellipse cx="160" cy="116" rx="56" ry="12" fill="url(#holeGrad)"/>
+            <!-- borde superior del registro -->
+            <ellipse cx="160" cy="116" rx="58" ry="14" fill="none" stroke="#3a4663" stroke-width="1.5"/>
+            <!-- escalones interiores -->
+            <line x1="148" y1="120" x2="172" y2="120" stroke="#3a4663" stroke-width="1.2"/>
+            <line x1="146" y1="124" x2="174" y2="124" stroke="#3a4663" stroke-width="1.2" opacity=".7"/>
+            <line x1="144" y1="128" x2="176" y2="128" stroke="#3a4663" stroke-width="1.2" opacity=".5"/>
+
+            <!-- CONO IZQUIERDO -->
+            <g transform="translate(70,128)">
+              <ellipse cx="14" cy="38" rx="14" ry="4" fill="#0a0e1a" opacity=".6"/>
+              <path d="M14,4 L26,38 L2,38 Z" fill="url(#coneGrad)" stroke="#0a0e1a" stroke-width="1" stroke-linejoin="round"/>
+              <rect x="6" y="22" width="16" height="4" fill="#e6ecf5"/>
+              <rect x="4" y="36" width="20" height="3" fill="#0a0e1a"/>
+            </g>
+
+            <!-- CONO DERECHO (un poco al fondo) -->
+            <g transform="translate(238,134) scale(.85)">
+              <ellipse cx="14" cy="38" rx="14" ry="4" fill="#0a0e1a" opacity=".6"/>
+              <path d="M14,4 L26,38 L2,38 Z" fill="url(#coneGrad)" stroke="#0a0e1a" stroke-width="1" stroke-linejoin="round"/>
+              <rect x="6" y="22" width="16" height="4" fill="#e6ecf5"/>
+              <rect x="4" y="36" width="20" height="3" fill="#0a0e1a"/>
+            </g>
+
+            <!-- CONO PEQUEÑITO al fondo derecha -->
+            <g transform="translate(280,142) scale(.55)">
+              <path d="M14,4 L26,38 L2,38 Z" fill="url(#coneGrad)" stroke="#0a0e1a" stroke-width="1" stroke-linejoin="round" opacity=".75"/>
+              <rect x="6" y="22" width="16" height="4" fill="#e6ecf5" opacity=".75"/>
+            </g>
+
+            <!-- baranda con banderola roja (señalización) -->
+            <g transform="translate(50,108)">
+              <line x1="0" y1="0" x2="0" y2="22" stroke="#94a3b8" stroke-width="1.5"/>
+              <path d="M0,0 L14,4 L0,8 Z" fill="#dc2626"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="row">
+          <div>
+            <div class="label">Módulo 01</div>
+            <div class="title">Parte de Cámara<br>(CCRR)</div>
+            <div class="desc">Atmósfera, multidetector, señalización viaria, turnos.</div>
+          </div>
+          <div class="go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>
+            </svg>
+          </div>
+        </div>
+      </button>
+
+      <!-- ==== TARJETA 2 — POSTES ==== -->
       <button class="big-card" data-go="postes" type="button" aria-label="Crear parte de postes">
         <span class="corner" aria-hidden="true"></span>
         <span class="corner bl" aria-hidden="true"></span>
@@ -1746,124 +1861,9 @@
 
         <div class="row">
           <div>
-            <div class="label">Módulo 01</div>
+            <div class="label">Módulo 02</div>
             <div class="title">Parte de Postes</div>
             <div class="desc">Madera · Hormigón · Fibra. Trepadores, escalera, PEMP, estribos.</div>
-          </div>
-          <div class="go" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>
-            </svg>
-          </div>
-        </div>
-      </button>
-
-      <!-- ==== TARJETA 2 — CCRR ==== -->
-      <button class="big-card" data-go="ccrr" type="button" aria-label="Crear parte de cámara CCRR">
-        <span class="corner" aria-hidden="true"></span>
-        <span class="corner bl" aria-hidden="true"></span>
-
-        <div class="illus-wrap">
-          <!-- ILUSTRACIÓN CCRR (cámara subterránea con tapa abierta + conos + atmósfera) -->
-          <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-            <defs>
-              <linearGradient id="streetGrad" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0" stop-color="#1a2238"/>
-                <stop offset="1" stop-color="#0c1322"/>
-              </linearGradient>
-              <linearGradient id="coverGrad" x1="0" x2="1" y1="0" y2="1">
-                <stop offset="0" stop-color="#5b6884"/>
-                <stop offset="1" stop-color="#2c3650"/>
-              </linearGradient>
-              <linearGradient id="holeGrad" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0" stop-color="#000"/>
-                <stop offset="1" stop-color="#0a0e1a"/>
-              </linearGradient>
-              <linearGradient id="coneGrad" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0" stop-color="#fb923c"/>
-                <stop offset="1" stop-color="#c2410c"/>
-              </linearGradient>
-            </defs>
-
-            <!-- calzada -->
-            <rect x="0" y="100" width="320" height="100" fill="url(#streetGrad)"/>
-            <!-- líneas de carril -->
-            <g stroke="#3a4050" stroke-width="2" stroke-dasharray="14 10">
-              <line x1="0" y1="170" x2="320" y2="170"/>
-            </g>
-            <line x1="0" y1="100" x2="320" y2="100" stroke="#2563eb" stroke-width="1.5" opacity=".4"/>
-
-            <!-- gases/atmósfera saliendo del registro -->
-            <g opacity=".55">
-              <path d="M150,80 Q146,68 152,58 Q160,52 156,38" stroke="#94a3b8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-              <path d="M170,82 Q174,72 168,62 Q160,56 166,44" stroke="#94a3b8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-              <path d="M160,78 Q156,68 162,58" stroke="#64748b" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-            </g>
-
-            <!-- símbolo de atmósfera peligrosa (triángulo con !) -->
-            <g transform="translate(202,30)">
-              <path d="M0,28 L16,0 L32,28 Z" fill="#0a0e1a" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>
-              <rect x="14.5" y="9" width="3" height="11" fill="#2563eb" rx="1"/>
-              <circle cx="16" cy="23.5" r="1.6" fill="#2563eb"/>
-            </g>
-
-            <!-- TAPA abierta (en el aire, levantada) -->
-            <g transform="translate(108,48) rotate(-18)">
-              <ellipse cx="44" cy="14" rx="48" ry="10" fill="url(#coverGrad)" stroke="#0a0e1a" stroke-width="1"/>
-              <ellipse cx="44" cy="12" rx="44" ry="8" fill="none" stroke="#0a0e1a" stroke-width="1" opacity=".6"/>
-              <!-- texto/logo en la tapa -->
-              <text x="44" y="15" text-anchor="middle" font-family="ui-monospace,'Segoe UI Mono',monospace"
-                    font-size="7" fill="#0a0e1a" font-weight="700" letter-spacing="1">TLF</text>
-              <!-- ganchos -->
-              <rect x="20" y="2" width="4" height="6" fill="#0a0e1a" rx="1"/>
-              <rect x="64" y="2" width="4" height="6" fill="#0a0e1a" rx="1"/>
-            </g>
-
-            <!-- AGUJERO de la cámara (vista en perspectiva) -->
-            <ellipse cx="160" cy="118" rx="58" ry="14" fill="#0a0e1a"/>
-            <ellipse cx="160" cy="116" rx="56" ry="12" fill="url(#holeGrad)"/>
-            <!-- borde superior del registro -->
-            <ellipse cx="160" cy="116" rx="58" ry="14" fill="none" stroke="#3a4663" stroke-width="1.5"/>
-            <!-- escalones interiores -->
-            <line x1="148" y1="120" x2="172" y2="120" stroke="#3a4663" stroke-width="1.2"/>
-            <line x1="146" y1="124" x2="174" y2="124" stroke="#3a4663" stroke-width="1.2" opacity=".7"/>
-            <line x1="144" y1="128" x2="176" y2="128" stroke="#3a4663" stroke-width="1.2" opacity=".5"/>
-
-            <!-- CONO IZQUIERDO -->
-            <g transform="translate(70,128)">
-              <ellipse cx="14" cy="38" rx="14" ry="4" fill="#0a0e1a" opacity=".6"/>
-              <path d="M14,4 L26,38 L2,38 Z" fill="url(#coneGrad)" stroke="#0a0e1a" stroke-width="1" stroke-linejoin="round"/>
-              <rect x="6" y="22" width="16" height="4" fill="#e6ecf5"/>
-              <rect x="4" y="36" width="20" height="3" fill="#0a0e1a"/>
-            </g>
-
-            <!-- CONO DERECHO (un poco al fondo) -->
-            <g transform="translate(238,134) scale(.85)">
-              <ellipse cx="14" cy="38" rx="14" ry="4" fill="#0a0e1a" opacity=".6"/>
-              <path d="M14,4 L26,38 L2,38 Z" fill="url(#coneGrad)" stroke="#0a0e1a" stroke-width="1" stroke-linejoin="round"/>
-              <rect x="6" y="22" width="16" height="4" fill="#e6ecf5"/>
-              <rect x="4" y="36" width="20" height="3" fill="#0a0e1a"/>
-            </g>
-
-            <!-- CONO PEQUEÑITO al fondo derecha -->
-            <g transform="translate(280,142) scale(.55)">
-              <path d="M14,4 L26,38 L2,38 Z" fill="url(#coneGrad)" stroke="#0a0e1a" stroke-width="1" stroke-linejoin="round" opacity=".75"/>
-              <rect x="6" y="22" width="16" height="4" fill="#e6ecf5" opacity=".75"/>
-            </g>
-
-            <!-- baranda con banderola roja (señalización) -->
-            <g transform="translate(50,108)">
-              <line x1="0" y1="0" x2="0" y2="22" stroke="#94a3b8" stroke-width="1.5"/>
-              <path d="M0,0 L14,4 L0,8 Z" fill="#dc2626"/>
-            </g>
-          </svg>
-        </div>
-
-        <div class="row">
-          <div>
-            <div class="label">Módulo 02</div>
-            <div class="title">Parte de Cámara<br>(CCRR)</div>
-            <div class="desc">Atmósfera, multidetector, señalización viaria, turnos.</div>
           </div>
           <div class="go" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -1926,7 +1926,7 @@
     </button>
 
     <div class="section-head">
-      <span class="eyebrow">Módulo 01</span>
+      <span class="eyebrow">Módulo 02</span>
       <h1 class="section-title">Parte de <span class="accent">Postes</span></h1>
       <p class="section-sub">Rellena solo los campos variables. Los datos fijos (empresa, EPIs, emergencias) ya están cargados.</p>
     </div>
@@ -2259,7 +2259,7 @@
     </button>
 
     <div class="section-head">
-      <span class="eyebrow">Módulo 02</span>
+      <span class="eyebrow">Módulo 01</span>
       <h1 class="section-title">Parte de <span class="accent">Cámara</span> CCRR</h1>
       <p class="section-sub">Espacio confinado. Atmósfera, multidetector y señalización viaria. Datos fijos ya cargados.</p>
     </div>
@@ -3071,7 +3071,7 @@
       </div>
       <div class="modal-body" style="padding:12px 16px 20px;">
         <p id="mgs-sub" style="font-size:12px;color:var(--text-mute);margin:0 0 10px;text-align:center;"></p>
-        <!-- Total + buscador. Va FUERA de la lista para que se vea también en el Mapa. -->
+        <!-- Total de resultados. Va FUERA de la lista para que se vea también en el Mapa. -->
         <div id="mgs-cabecera"></div>
         <!-- Switch Lista / Mapa -->
         <div style="display:flex;gap:4px;background:var(--surface);border-radius:8px;padding:3px;margin-bottom:10px;">
@@ -3243,7 +3243,6 @@
           <p>En el formulario, arriba del todo, pulsa <b>Buscar poste cercano</b> o <b>Buscar cámara cercana</b>.</p>
 
           <p style="margin-top:10px;">Salen <b>todos</b> los del radio que tengas en Ajustes (en ciudad pueden ser más de cien). Arriba pone cuántos hay.</p>
-          <p style="margin-top:10px;"><b>¿Buscas uno en concreto?</b> Escribe su número en <b>Buscar por número</b> (por ejemplo <i>312</i> o <i>gabp 312</i>) y se queda solo ese, en la lista y en el mapa.</p>
 
           <p style="margin-top:10px;"><b>Lo que ves</b> — dos pestañas:</p>
           <ul>
@@ -3819,7 +3818,7 @@
    ============================================================= */
 
 const App = {
-  version: '0.9.27',
+  version: '0.9.28',
   step: 7,
 
   // ── TEMA ──────────────────────────────────────────────────────
@@ -8849,7 +8848,6 @@ const GeoDB = {
     title.textContent = type === 'postes' ? 'Postes cercanos' : 'Cámaras (CR) cercanas';
     sub.textContent = 'Obteniendo tu posición GPS…';
     document.getElementById('mgs-cabecera').innerHTML = '';
-    this._filtro = '';
     list.innerHTML = '<div style="padding:24px;text-align:center;color:var(--text-mute);">Cargando…</div>';
     // Reset: mostrar lista, ocultar mapa al abrir
     document.getElementById('mgs-list').style.display = 'block';
@@ -8913,7 +8911,6 @@ const GeoDB = {
     const near = this.findNearest(pos.latitude, pos.longitude, db.rows, this.MAX_RESULTADOS, radius);
     this._currentPos  = { lat: pos.latitude, lon: pos.longitude, acc: acc };
     this._currentNear = near;
-    this._filtro = '';
     const accWarn = acc > minAcc
       ? `<div style="padding:10px 12px;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.3);border-radius:8px;margin-bottom:10px;font-size:12.5px;color:var(--text);line-height:1.5;">
            ⚠️ <b>Precisión GPS baja</b> (±${acc} m). Los resultados pueden no ser exactos. Espera unos segundos o sal a un sitio abierto y reintenta.
@@ -8931,16 +8928,8 @@ const GeoDB = {
     document.getElementById('mgs-cabecera').innerHTML = `
       <div style="font-size:12.5px;color:var(--text-mute);margin:0 2px 8px;">
         <b style="color:var(--text);">${near.length}</b> ${nombreTipo} en ${radius} m, de más cerca a más lejos${tope}
-      </div>
-      <input type="search" id="mgs-filtro" class="input" inputmode="search" autocomplete="off"
-        placeholder="Buscar por número (ej. 312)" style="width:100%;margin-bottom:10px;">`;
+      </div>`;
     list.innerHTML = accWarn + '<div id="mgs-items"></div>';
-    const filtroEl = document.getElementById('mgs-filtro');
-    filtroEl.addEventListener('input', () => {
-      this._filtro = filtroEl.value;
-      this._pintarLista(type, near);
-      if(document.getElementById('mgs-map-wrap').style.display !== 'none') this._renderMap();
-    });
     this._pintarLista(type, near);
   },
 
@@ -8949,26 +8938,11 @@ const GeoDB = {
   // todas las del radio.
   MAX_RESULTADOS: 300,
 
-  // ¿Pasa este elemento el filtro del buscador? Compara sin espacios y sin
-  // mayúsculas, así "gabp312", "GABP 312" o "312" encuentran "CR gABP 312".
-  _pasaFiltro(type, row){
-    const f = String(this._filtro || '').toLowerCase().replace(/\s+/g, '');
-    if(!f) return true;
-    const texto = (this._displayName(type, row) + ' ' + (row[1] || '')).toLowerCase().replace(/\s+/g, '');
-    return texto.includes(f);
-  },
-
   _pintarLista(type, near){
     const cont  = document.getElementById('mgs-items');
     const modal = document.getElementById('modal-geo-search');
     if(!cont) return;
-    const visibles = near.map((it, i) => ({ it, i })).filter(x => this._pasaFiltro(type, x.it.row));
-    if(!visibles.length){
-      cont.innerHTML = `<div style="padding:20px;text-align:center;color:var(--text-mute);font-size:13px;">
-        Ninguna coincide con «${this._esc(this._filtro)}» en este radio.</div>`;
-      return;
-    }
-    cont.innerHTML = visibles.map(({ it, i }) => `
+    cont.innerHTML = near.map((it, i) => `
       <button type="button" class="geo-item" data-i="${i}"
         style="display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:8px;text-align:left;cursor:pointer;color:var(--text);">
         <div style="flex:0 0 60px;text-align:center;">
@@ -9096,7 +9070,6 @@ const GeoDB = {
     const type = this._currentType;
     this._currentNear.forEach((it, i) => {
       const r = it.row;
-      if(!this._pasaFiltro(type, r)) return;
       const label = this._mapLabel(type, r);
       const html  = `<div class="cg1-pin cg1-pin-${type}">${this._esc(label)}</div>`;
       // Tamaño aproximado del label para anchor
@@ -9123,11 +9096,10 @@ const GeoDB = {
     });
 
     // Ajustar vista para que se vean todos
-    // Encuadre: si hay filtro, lo que coincida; si no, las 15 más cercanas
-    // (con todas a la vez en ciudad saldría un amasijo de etiquetas; las
-    // demás están pintadas y se ven al mover o alejar el mapa).
-    const enfocar = this._currentNear.filter(it => this._pasaFiltro(type, it.row));
-    const aEncuadrar = this._filtro ? enfocar : enfocar.slice(0, 15);
+    // Encuadre: las 15 más cercanas (con todas a la vez en ciudad saldría
+    // un amasijo de etiquetas; las demás están pintadas y se ven al mover
+    // o alejar el mapa).
+    const aEncuadrar = this._currentNear.slice(0, 15);
     // Primero recalcular el tamaño (el div estaba oculto) y DESPUÉS
     // encuadrar: al revés, el encuadre se calcula con tamaño 0 y el
     // elemento buscado se queda fuera de la vista.

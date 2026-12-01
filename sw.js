@@ -7,7 +7,7 @@
    Eso fuerza al SW a invalidar la cache vieja.
    ============================================================= */
 
-const CACHE_VERSION = 'cg1-v0.9.27';
+const CACHE_VERSION = 'cg1-v0.9.28';
 const PRECACHE_URLS = [
   './',
   './index.html',

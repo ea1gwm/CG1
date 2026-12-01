@@ -1,11 +1,16 @@
 {
   "_comentario": "Novedades que muestra el banner de 'Nueva versión disponible'. Al publicar una versión, añade aquí su entrada con frases cortas y en lenguaje de obra, no de programador. La app enseña las de todas las versiones más nuevas que la que tiene el móvil.",
 
+  "0.9.28": {
+    "fecha": "2026-12-01",
+    "cambios": [
+      "El Parte de Cámara sale el primero en la pantalla de inicio"
+    ]
+  },
   "0.9.27": {
     "fecha": "2026-12-01",
     "cambios": [
       "La búsqueda GPS enseña TODAS las cámaras y postes del radio, no solo las 15 más cercanas",
-      "Nuevo buscador por número en la lista y el mapa de cercanos",
       "El Bis escrito con guion (17-BIS) ya no se pierde",
       "Recuperados 24.280 postes que faltaban en la base de datos"
     ]
