@@ -1,6 +1,12 @@
 {
   "_comentario": "Novedades que muestra el banner de 'Nueva versión disponible'. Al publicar una versión, añade aquí su entrada con frases cortas y en lenguaje de obra, no de programador. La app enseña las de todas las versiones más nuevas que la que tiene el móvil.",
 
+  "0.9.29": {
+    "fecha": "2026-12-04",
+    "cambios": [
+      "Base de datos de postes y cámaras actualizada: 358 cámaras y 27.133 postes nuevos"
+    ]
+  },
   "0.9.28": {
     "fecha": "2026-12-01",
     "cambios": [
